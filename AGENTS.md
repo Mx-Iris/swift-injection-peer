@@ -16,11 +16,9 @@ four consumers (RuntimeViewer, InjectionScaffold's template, InjectionPlatform, 
 
 ## Build & Test
 
-- Build: `swift build 2>&1 | xcsift`
-- Tests: **`swift test` — judge by the exit code, never by `xcsift`'s summary.** xcsift's own exit
-  code is always 0, and versions up to 1.0.21 report failed swift-testing tests as passing. Use
-  `${PIPESTATUS[0]}` (zsh: `${pipestatus[1]}`), or redirect raw output to a file and check the code
-  before feeding it to xcsift. Piping through xcsift stays useful for *build* diagnostics.
+- Build: `swift build`
+- Tests: **`swift test` — judge by the raw exit code.** Through a pipe use `${PIPESTATUS[0]}`
+  (zsh: `${pipestatus[1]}`), or redirect raw output to a file and check the code.
 - `USING_LOCAL_DEPENDENCIES=1` resolves `swift-helper-service` from the sibling checkout instead of
   GitHub. **`FrameworkToolbox` and `SwiftyXPC` have no local candidate on purpose** — they are shared
   with swift-helper-service, and a root package resolving one of them to a path while a checked-out
